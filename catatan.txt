@@ -1,0 +1,22 @@
+docker compose --env-file .env -f docker-compose.deploy.yml build backend
+docker compose --env-file .env -f docker-compose.deploy.yml build frontend
+
+# Restart semua
+docker compose --env-file .env -f docker-compose.deploy.yml up -d
+docker compose --env-file .env -f docker-compose.deploy.yml down
+docker compose -f docker-compose.deploy.yml logs backend | grep "RATE"
+
+Good — data already captured at line 297. The save-watermark block is already placed correctly.
+
+Now build & restart:
+
+docker compose --env-file .env -f docker-compose.deploy.yml build backend
+docker compose --env-file .env -f docker-compose.deploy.yml build frontend
+docker compose --env-file .env -f docker-compose.deploy.yml up -d
+docker compose -f docker-compose.deploy.yml up -d --build frontend
+
+ kkkkkkkkkkk
+docker compose --env-file .env -f docker-compose.deploy.yml down
+docker compose --env-file .env -f docker-compose.deploy.yml up -d --build frontend backend
+
+Dua service bisa bareng di satu up -d --build, nggak perlu dipisah.

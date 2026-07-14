@@ -1,0 +1,56 @@
+# ─── Dependencies ──────────────────────────
+node_modules/
+.next/
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# ─── Environment & Secrets ─────────────────
+.env
+.env.local
+.env.production
+.env.*.local
+backend/.env
+frontend/.env.local
+**/.env
+
+# ─── Logs ─────────────────────────────────
+*.log
+backend/error.log
+backend/*.log
+error.log
+update.txt
+
+# ─── Build ────────────────────────────────
+dist/
+build/
+.next/
+
+# ─── IDE ──────────────────────────────────
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+
+# ─── Data Files ───────────────────────────
+*.db
+*.sqlite3
+uploads/
+temp/
+
+# ─── Certificates ─────────────────────────
+*.pem
+*.key
+*.crt
+*.csr
+nginx/ssl/
+
+# ─── OS ───────────────────────────────────
+.DS_Store
+Thumbs.db

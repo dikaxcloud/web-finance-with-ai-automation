@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebFinance — Feedback</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── PARTICLES ─── -->
+  <canvas id="particles"></canvas>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+        </div>
+        <span class="logo-text">Web<span class="gradient-text">Finance</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" data-nav="home">Home</a>
+        <a href="#" class="nav-link" data-nav="feedback">Feedback</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── PAGE: HOME ─── -->
+  <section class="page page-home active" id="pageHome">
+    <div class="hero">
+      <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-badge">🚀 AI-Powered Finance</span>
+        <h1 class="hero-title">Kelola Keuangan <span class="gradient-text">Pintar</span> dengan AI & Telegram</h1>
+        <p class="hero-subtitle">
+          WebFinance adalah aplikasi pencatat keuangan pribadi berbasis AI.
+          Catat pemasukan & pengeluaran cukup lewat Telegram, dapatkan insight finansial
+          real-time, dashboard premium, dan rekomendasi cerdas — semua dalam satu tempat.
+        </p>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <h3>AI Financial Assistant</h3>
+          <p>Tanya apapun soal keuangan kamu. AI paham bahasa Indonesia & Inggris, kasih rekomendasi personal.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Telegram Bot</h3>
+          <p>Cukup chat ke bot Telegram, transaksi otomatis tercatat. "Makan KFC 85 ribu" → langsung masuk.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75z"/></svg>
+          </div>
+          <h3>Dashboard Real-time</h3>
+          <p>Grafik interaktif, budget planner, tagihan, saving goal — pantau semua dari satu dashboard.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Smart Insight</h3>
+          <p>AI analisis pola pengeluaran, deteksi pemborosan, dan kasih saran penghematan yang relevan.</p>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <h2>Ada Masukan?</h2>
+        <p>Kami terus kembangkan WebFinance. Kritik dan saran kamu sangat berarti buat kami.</p>
+        <button class="btn btn-primary btn-lg" id="goToFeedbackBtn">
+          Beri Feedback <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-r"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PAGE: FEEDBACK ─── -->
+  <section class="page page-feedback" id="pageFeedback">
+    <div class="hero" style="padding: 90px 16px 32px;">
+      <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="hero-content">
+        <span class="hero-badge">✋ Kami Dengarkan Kamu</span>
+        <h1 class="hero-title">Beri <span class="gradient-text">Feedback</span></h1>
+        <p class="hero-subtitle">
+          Setiap masukanmu membantu kami membangun WebFinance yang lebih baik.
+        </p>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-container">
+        <div class="card">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <div class="steps">
+              <div class="step active" data-step="1">
+                <div class="step-circle">1</div>
+                <span>Identitas</span>
+              </div>
+              <div class="step-line"></div>
+              <div class="step" data-step="2">
+                <div class="step-circle">2</div>
+                <span>Feedback</span>
+              </div>
+              <div class="step-line"></div>
+              <div class="step" data-step="3">
+                <div class="step-circle">3</div>
+                <span>Review</span>
+              </div>
+              <div class="step-line"></div>
+              <div class="step" data-step="4">
+                <div class="step-circle">4</div>
+                <span>Kirim</span>
+              </div>
+            </div>
+
+            <form id="feedbackForm" novalidate>
+              <!-- STEP 1 -->
+              <div class="form-step" data-step="1">
+                <h2 class="form-step-title">Siapa Kamu?</h2>
+                <p class="form-step-desc">Biar kami bisa follow-up kalau perlu.</p>
+
+                <div class="input-group">
+                  <label for="name">Nama Lengkap</label>
+                  <div class="input-wrapper">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <input type="text" id="name" placeholder="Contoh: Andhika Pratama" required />
+                  </div>
+                  <span class="error-msg">Nama minimal 2 karakter</span>
+                </div>
+
+                <div class="input-group">
+                  <label for="email">Email</label>
+                  <div class="input-wrapper">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <input type="email" id="email" placeholder="kamu@email.com" required />
+                  </div>
+                  <span class="error-msg">Email tidak valid</span>
+                </div>
+
+                <div class="input-group">
+                  <label for="phone">Nomor HP <span class="optional">(opsional)</span></label>
+                  <div class="input-wrapper">
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    <input type="tel" id="phone" placeholder="0812-3456-7890" />
+                  </div>
+                </div>
+
+                <div class="input-group">
+                  <label>Sudah Punya Akun?</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input type="radio" name="account" value="Sudah" checked />
+                      <span class="radio-check"></span>
+                      <span>Sudah</span>
+                    </label>
+                    <label class="radio-item">
+                      <input type="radio" name="account" value="Belum" />
+                      <span class="radio-check"></span>
+                      <span>Belum</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-nav">
+                  <button type="button" class="btn btn-primary" id="toStep2">
+                    Lanjut <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-r"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 2 -->
+              <div class="form-step hidden" data-step="2">
+                <h2 class="form-step-title">Apa Yang Ingin Kamu Sampaikan?</h2>
+                <p class="form-step-desc">Ceritakan pengalaman, kritik, atau ide kamu.</p>
+
+                <div class="input-group">
+                  <label>Kategori</label>
+                  <div class="category-grid">
+                    <button type="button" class="cat-btn" data-cat="saran" data-icon="💡">
+                      <span class="cat-icon">💡</span>
+                      <span>Saran</span>
+                    </button>
+                    <button type="button" class="cat-btn" data-cat="bug" data-icon="🐛">
+                      <span class="cat-icon">🐛</span>
+                      <span>Bug</span>
+                    </button>
+                    <button type="button" class="cat-btn" data-cat="fitur" data-icon="🚀">
+                      <span class="cat-icon">🚀</span>
+                      <span>Fitur</span>
+                    </button>
+                    <button type="button" class="cat-btn" data-cat="pengalaman" data-icon="😊">
+                      <span class="cat-icon">😊</span>
+                      <span>Pengalaman</span>
+                    </button>
+                    <button type="button" class="cat-btn" data-cat="kritik" data-icon="🔧">
+                      <span class="cat-icon">🔧</span>
+                      <span>Kritik</span>
+                    </button>
+                    <button type="button" class="cat-btn" data-cat="lainnya" data-icon="✉️">
+                      <span class="cat-icon">✉️</span>
+                      <span>Lainnya</span>
+                    </button>
+                  </div>
+                  <input type="hidden" id="category" value="" required />
+                  <span class="error-msg">Pilih kategori feedback</span>
+                </div>
+
+                <div class="input-group">
+                  <label for="rating">Rating Pengalaman</label>
+                  <div class="stars" id="stars">
+                    <svg class="star" data-val="1" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="star" data-val="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="star" data-val="3" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="star" data-val="4" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="star" data-val="5" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </div>
+                  <input type="hidden" id="rating" value="0" />
+                  <span class="rating-label" id="ratingLabel">Klik bintang untuk memberi rating</span>
+                </div>
+
+                <div class="input-group">
+                  <label>Sudah Berapa Lama Pakai WebFinance?</label>
+                  <div class="radio-group">
+                    <label class="radio-item">
+                      <input type="radio" name="usage" value="Baru coba" checked />
+                      <span class="radio-check"></span>
+                      <span>Baru coba</span>
+                    </label>
+                    <label class="radio-item">
+                      <input type="radio" name="usage" value="Kurang dari 1 bulan" />
+                      <span class="radio-check"></span>
+                      <span>&lt; 1 bulan</span>
+                    </label>
+                    <label class="radio-item">
+                      <input type="radio" name="usage" value="1-3 bulan" />
+                      <span class="radio-check"></span>
+                      <span>1-3 bulan</span>
+                    </label>
+                    <label class="radio-item">
+                      <input type="radio" name="usage" value="3-6 bulan" />
+                      <span class="radio-check"></span>
+                      <span>3-6 bulan</span>
+                    </label>
+                    <label class="radio-item">
+                      <input type="radio" name="usage" value="Lebih dari 6 bulan" />
+                      <span class="radio-check"></span>
+                      <span>&gt; 6 bulan</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="input-group">
+                  <label>Kendala Saat Pemakaian? <span class="optional">(bisa pilih lebih dari satu)</span></label>
+                  <div class="category-grid issues-grid">
+                    <button type="button" class="cat-btn issue-btn" data-issue="Tidak ada" data-icon="✅">
+                      <span class="cat-icon">✅</span>
+                      <span>Tidak ada</span>
+                    </button>
+                    <button type="button" class="cat-btn issue-btn" data-issue="Sering error" data-icon="⚠️">
+                      <span class="cat-icon">⚠️</span>
+                      <span>Sering error</span>
+                    </button>
+                    <button type="button" class="cat-btn issue-btn" data-issue="Lambat" data-icon="🐢">
+                      <span class="cat-icon">🐢</span>
+                      <span>Lambat</span>
+                    </button>
+                    <button type="button" class="cat-btn issue-btn" data-issue="Fitur kurang" data-icon="🔲">
+                      <span class="cat-icon">🔲</span>
+                      <span>Fitur kurang</span>
+                    </button>
+                    <button type="button" class="cat-btn issue-btn" data-issue="Bingung UI" data-icon="🤔">
+                      <span class="cat-icon">🤔</span>
+                      <span>Bingung UI</span>
+                    </button>
+                    <button type="button" class="cat-btn issue-btn" data-issue="Lainnya" data-icon="✉️">
+                      <span class="cat-icon">✉️</span>
+                      <span>Lainnya</span>
+                    </button>
+                  </div>
+                  <input type="hidden" id="issues" value="Tidak ada" />
+                </div>
+
+                <div class="input-group hidden" id="issuesDetailGroup">
+                  <label for="issuesDetail">Jelaskan Detail Kendalanya</label>
+                  <div class="input-wrapper textarea-wrapper">
+                    <textarea id="issuesDetail" rows="3" placeholder="Tolong jelaskan kendala yang kamu alami agar kami bisa memperbaikinya..."></textarea>
+                  </div>
+                </div>
+
+                <div class="input-group">
+                  <label for="message">Pesan Tambahan</label>
+                  <div class="input-wrapper textarea-wrapper">
+                    <textarea id="message" rows="4" placeholder="Ceritakan pengalaman kamu menggunakan WebFinance..." required></textarea>
+                    <span class="char-count"><span id="charCount">0</span>/1000</span>
+                  </div>
+                  <span class="error-msg">Pesan minimal 10 karakter</span>
+                </div>
+
+                <div class="form-nav between">
+                  <button type="button" class="btn btn-outline" id="toStep1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-l"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Kembali
+                  </button>
+                  <button type="button" class="btn btn-primary" id="toStep3">
+                    Review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-r"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 3: Review -->
+              <div class="form-step hidden" data-step="3">
+                <h2 class="form-step-title">Review Feedback Kamu</h2>
+                <p class="form-step-desc">Pastikan data sudah benar sebelum dikirim.</p>
+
+                <div class="review-card">
+                  <div class="review-section">
+                    <span class="review-label">Nama</span>
+                    <span class="review-value" id="reviewName">—</span>
+                  </div>
+                  <div class="review-section">
+                    <span class="review-label">Email</span>
+                    <span class="review-value" id="reviewEmail">—</span>
+                  </div>
+                  <div class="review-section">
+                    <span class="review-label">Kategori</span>
+                    <span class="review-value" id="reviewCat">—</span>
+                  </div>
+                  <div class="review-section">
+                    <span class="review-label">Rating</span>
+                    <span class="review-value" id="reviewRating">—</span>
+                  </div>
+                  <div class="review-section">
+                    <span class="review-label">Durasi Pakai</span>
+                    <span class="review-value" id="reviewUsage">—</span>
+                  </div>
+                  <div class="review-section">
+                    <span class="review-label">Kendala</span>
+                    <span class="review-value" id="reviewIssues">—</span>
+                  </div>
+                  <div class="review-section">
+                    <span class="review-label">Detail Kendala</span>
+                    <span class="review-value" id="reviewIssuesDetail">—</span>
+                  </div>
+                  <div class="review-section">
+                    <span class="review-label">Pesan</span>
+                    <span class="review-value" id="reviewMsg">—</span>
+                  </div>
+                </div>
+
+                <div class="form-nav between">
+                  <button type="button" class="btn btn-outline" id="backToStep2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-l"><path d="M19 12H5m6-6-6 6 6 6"/></svg> Perbaiki
+                  </button>
+                  <button type="button" class="btn btn-primary" id="submitBtn">
+                    Kirim Feedback <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-r"><path d="M22 2 11 13m11-11L7 21 2 11z"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 4: Success -->
+              <div class="form-step hidden" data-step="4">
+                <div class="success-state">
+                  <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <h2 class="success-title">Terima Kasih!</h2>
+                  <p class="success-desc">Feedback kamu sudah terkirim. Tim WebFinance akan membaca dan menindaklanjutinya.</p>
+                  <div class="success-detail">
+                    <div class="detail-item">
+                      <span class="detail-label">Kategori</span>
+                      <span class="detail-value" id="detailCat">—</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Rating</span>
+                      <span class="detail-value" id="detailRating">—</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Durasi Pakai</span>
+                      <span class="detail-value" id="detailUsage">—</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Kendala</span>
+                      <span class="detail-value" id="detailIssues">—</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Pesan</span>
+                      <span class="detail-value" id="detailMsg">—</span>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="resetBtn">
+                    Kirim Lagi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon-r"><path d="M1 4v6h6m16 10v-6h-6m.5-8.5A9 9 0 0 0 4.5 15m15-6A9 9 0 0 1 5.5 9"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-outline" id="backHomeBtn" style="margin-top:8px;">
+                    Kembali ke Home
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="info-side">
+          <div class="info-card">
+            <div class="info-orb"></div>
+            <h3>Kenapa Feedback Penting?</h3>
+            <ul class="info-list">
+              <li>
+                <span class="info-num">01</span>
+                <div><strong>Bentuk Produk</strong><p>Kami pakai masukanmu buat prioritas fitur selanjutnya</p></div>
+              </li>
+              <li>
+                <span class="info-num">02</span>
+                <div><strong>Perbaiki Bug</strong><p>Laporkan kendala biar kami benakin secepatnya</p></div>
+              </li>
+              <li>
+                <span class="info-num">03</span>
+                <div><strong>Dengar Cerita</strong><p>Pengalamanmu inspirasi buat pengguna lain</p></div>
+              </li>
+              <li>
+                <span class="info-num">04</span>
+                <div><strong>100% Anonim</strong><p>Data kamu aman dan nggak disebar ke mana-mana</p></div>
+              </li>
+            </ul>
+          </div>
+          <div class="mini-quote glass">
+            <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10H0z"/></svg>
+            <p>"Feedback adalah sarapan para juara."</p>
+            <span>— Ken Blanchard</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast-container" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
